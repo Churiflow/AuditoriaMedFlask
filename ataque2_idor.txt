@@ -1,0 +1,11 @@
+VULNERABILIDAD: IDOR (Insecure Direct Object Reference)
+OBJETIVO: Ver o modificar expedientes de pacientes que pertenecen a otros médicos.
+
+PASOS DE EJECUCIÓN:
+1. Iniciar sesión con una cuenta de médico válida (ej. ID de médico = 2).
+2. Ir al perfil de uno de tus pacientes asignados y observar la URL. (Ejemplo: /paciente/ver/5).
+3. Modificar manualmente el número de la ID en la barra de direcciones del navegador a una ID aleatoria (Ejemplo: /paciente/ver/1 o /paciente/ver/12).
+4. Dar Enter.
+
+RESULTADO ESPERADO:
+El sistema muestra el historial médico confidencial de un paciente que no te pertenece, debido a que el backend valida que estés logueado, pero no valida si ESE paciente específico está asociado a TU ID de médico.

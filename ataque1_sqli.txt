@@ -1,0 +1,12 @@
+VULNERABILIDAD: Inyección SQL (SQLi) - Bypass de Autenticación
+OBJETIVO: Saltarse el formulario de login sin saber la contraseña.
+
+PASOS DE EJECUCIÓN:
+1. Ir a la pantalla de Login de la aplicación.
+2. En el campo de 'Usuario' o 'Email', ingresar la carga útil: ' OR 1=1--
+3. En el campo de contraseña, escribir cualquier cosa.
+4. Presionar 'Iniciar Sesión'.
+
+RESULTADO ESPERADO:
+Si el backend concatena strings en la consulta SQL manualmente, la condición 1=1 siempre es verdadera y el sistema otorga acceso al primer usuario de la base de datos (administrador).
+*Nota: MedFlask está protegido nativamente contra esto gracias al uso de SQLAlchemy (ORM).*

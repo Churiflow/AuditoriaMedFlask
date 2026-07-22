@@ -1,0 +1,12 @@
+VULNERABILIDAD: XSS Almacenado (Stored Cross-Site Scripting)
+OBJETIVO: Inyectar código JavaScript malicioso en la base de datos para que se ejecute en el navegador de otros usuarios.
+
+PASOS DE EJECUCIÓN:
+1. Ir al formulario de "Registrar Paciente".
+2. En el campo 'Nombre', ingresar la siguiente carga útil: <script>alert('¡Hackeado por el Red Team!')</script>
+3. Rellenar los demás campos con datos normales y guardar.
+4. Ir al Dashboard Global donde se listan todos los pacientes.
+
+RESULTADO ESPERADO:
+Al cargar la lista, si el sistema no sanitiza los datos, el navegador interpretará el nombre del paciente como código real y disparará una ventana de alerta emergente.
+*Nota: En la captura vimos que se guardó textualmente el <script> en la lista, lo que significa que Jinja2 está escapando los caracteres de forma segura en el frontend, evitando que el script se ejecute.*

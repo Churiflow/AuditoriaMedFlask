@@ -1,0 +1,12 @@
+VULNERABILIDAD: Falsificación de Petición en Sitios Cruzados (CSRF)
+OBJETIVO: Forzar a un usuario autenticado (médico) a realizar una acción no deseada (registrar un paciente falso) desde un sitio externo.
+
+PASOS DE EJECUCIÓN:
+1. Crear un archivo HTML trampa ('ataque.html') que contenga un formulario oculto apuntando a la ruta de inserción de datos de la aplicación legítima (http://127.0.0.1:8080/paciente/nuevo).
+2. Configurar los inputs ocultos con los datos requeridos por el backend (nombre, documento, fecha_nacimiento, historial).
+3. Levantar un servidor alternativo en Termux para simular la máquina del atacante (python -m http.server 9090).
+4. Asegurarse de tener la sesión iniciada en la aplicación legítima (puerto 8080).
+5. Abrir en el mismo navegador la URL del atacante (http://127.0.0.1:9090/ataque.html) y presionar el botón de interacción.
+
+RESULTADO ESPERADO:
+El navegador adjunta automáticamente las cookies de sesión activa del puerto 8080 al enviar el formulario desde el puerto 9090. El backend procesa la petición de forma transparente e inserta el registro "HACKER CSRF FANTASMA" en el Directorio Global de Pacientes sin validación de origen.
