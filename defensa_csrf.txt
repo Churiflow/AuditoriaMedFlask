@@ -1,0 +1,34 @@
+MITIGACIÓN: Protección contra Falsificación de Petición en Sitios Cruzados (CSRF)
+ENFOQUE: Blue Team / Aseguramiento de Código (AppSec)
+HERRAMIENTA UTILIZADA: Flask-WTF
+
+REQUISITOS PREVIOS:
+Instalar la librería en el entorno de desarrollo:
+$ pip install Flask-WTF
+
+PASOS PARA BLINDAR EL BACKEND (app.py):
+1. Importar el componente de protección:
+   from flask_wtf.csrf import CSRFProtect
+
+2. Configurar una clave secreta (SECRET_KEY) en la app antes de inicializar el escudo. Flask-WTF la necesita para firmar criptográficamente los tokens:
+   app.config['SECRET_KEY'] = 'tu_clave_secreta_aqui'
+
+3. Inicializar el escudo global pasándole la instancia de la aplicación:
+   csrf = CSRFProtect(app)
+
+*Nota: Con esto, el backend interceptará de forma automática cualquier petición POST, PUT o DELETE externa y exigirá un token válido.*
+
+PASOS PARA BLINDAR EL FRONTEND (Plantillas .html):
+En todos los formularios que envíen datos mediante el método POST (Login, Registro, Formularios de datos), se debe inyectar un input oculto que renderice dinámicamente el token generado por el servidor:
+
+<form method="POST">
+    <!-- Escudo dinámico generado por Jinja2 -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    
+    <!-- Resto de inputs del formulario -->
+</form>
+
+MÉTODO DE VERIFICACIÓN (CONTRA-PRUEBA):
+1. Navegar en la aplicación legítima (los formularios con el token incrustado deben funcionar normalmente).
+2. Intentar enviar una petición POST desde un dominio o puerto ajeno (servidor atacante).
+3. El backend debe rechazar la petición en seco devolviendo el error: HTTP 400 - "Solicitud incorrecta: Falta el token CSRF".
